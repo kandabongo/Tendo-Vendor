@@ -265,6 +265,12 @@ class Vendor {
     return (vendorType != null && vendorType?.slug == "service");
   }
 
+  /// Assist (home-services) providers manage multiple canonical services via the
+  /// service_vendor pivot, not the legacy per-vendor service model.
+  bool get isAssistType {
+    return (vendorType != null && vendorType?.slug == "assist");
+  }
+
   bool get isBookingType {
     return (vendorType != null && vendorType?.slug == "booking");
   }

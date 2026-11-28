@@ -53,6 +53,9 @@ class Api {
   static const vendorTypes = "/vendor/types";
 
   static const services = "/my/services";
+  // Assist multi-service (pivot-aware: the canonical services a provider offers)
+  static const assistProviderServices = "/assist/provider/services";
+  static const assistProviderServicesCatalogue = "/assist/provider/services/catalogue";
   static const products = "/my/products";
   static const menus = "/my/menus";
   static const packagePricing = "/my/package/pricing";

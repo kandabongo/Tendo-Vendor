@@ -34,7 +34,13 @@ jobs:
             lib/view_models/provider_mobility.vm.dart \
             lib/views/pages/profile/provider_mobility.page.dart \
             lib/view_models/profile.vm.dart \
-            lib/views/pages/profile/profile.page.dart
+            lib/views/pages/profile/profile.page.dart \
+            lib/models/assist_offering.dart \
+            lib/models/vendor.dart \
+            lib/requests/assist_service.request.dart \
+            lib/view_models/assist_services.vm.dart \
+            lib/views/pages/service/assist_services.page.dart \
+            lib/utils/utils.dart
 
       - name: Unit tests
         run: flutter test

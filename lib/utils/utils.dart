@@ -8,6 +8,7 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:fuodz/constants/app_colors.dart';
 import 'package:fuodz/constants/app_strings.dart';
 import 'package:fuodz/models/vendor.dart';
+import 'package:fuodz/views/pages/service/assist_services.page.dart';
 import 'package:fuodz/services/app.service.dart';
 import 'package:fuodz/services/http.service.dart';
 import 'package:fuodz/views/pages/booking/booking.page.dart';
@@ -42,7 +43,7 @@ class Utils {
   static String vendorTypeIndicator(Vendor vendor) {
     return vendor.isPackageType
         ? 'Pricing'
-        : vendor.isServiceType
+        : (vendor.isServiceType || vendor.isAssistType)
         ? "Services"
         : vendor.isBookingType
         ? "Properties"
@@ -52,6 +53,8 @@ class Utils {
   static Widget vendorSectionPage(Vendor vendor) {
     return vendor.isPackageType
         ? PackagePricingPage()
+        : vendor.isAssistType
+        ? const AssistServicesPage()
         : vendor.isServiceType
         ? ServicePage()
         : vendor.isBookingType
