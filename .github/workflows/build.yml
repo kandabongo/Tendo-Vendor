@@ -42,7 +42,9 @@ jobs:
             lib/widgets/bottomsheets/new_order_alert.bottomsheet.dart \
             lib/models/order.dart \
             lib/models/package_type_pricing.dart \
-            lib/widgets/list_items/package_type_pricing.list_item.dart > analyze.txt 2>&1 || true
+            lib/widgets/list_items/package_type_pricing.list_item.dart \
+            lib/views/pages/package_types/courier_category_setup.page.dart \
+            lib/view_models/home.vm.dart > analyze.txt 2>&1 || true
           cat analyze.txt
           echo '### flutter analyze' >> "$GITHUB_STEP_SUMMARY"
           tail -40 analyze.txt >> "$GITHUB_STEP_SUMMARY"

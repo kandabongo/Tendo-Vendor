@@ -6,6 +6,8 @@ import 'package:fuodz/services/app.service.dart';
 import 'package:fuodz/services/auth.service.dart';
 import 'package:fuodz/services/in_app_order_notification.service.dart';
 import 'package:fuodz/services/setup.service.dart';
+import 'package:fuodz/requests/package_type_pricing.request.dart';
+import 'package:fuodz/views/pages/package_types/courier_category_setup.page.dart';
 import 'package:fuodz/view_models/base.view_model.dart';
 
 class HomeViewModel extends MyBaseViewModel {
@@ -29,6 +31,22 @@ class HomeViewModel extends MyBaseViewModel {
     currentVendor = await AuthServices.getCurrentVendor(force: true);
     notifyListeners();
     //
+    // SendIt only: a brand-new parcel courier must register at least one
+    // package category (submitted for admin approval) before using the app.
+    // Guarded by isPackageType, so Eats/Market/MediDrop/etc. are never gated.
+    // Non-blocking on error — never trap a courier out of their dashboard.
+    if (currentVendor?.isPackageType == true) {
+      try {
+        final pricings = await PackageTypePricingRequest().getPricings();
+        if (pricings.isEmpty) {
+          await Navigator.of(viewContext).push(
+            MaterialPageRoute(
+              builder: (_) => const CourierCategorySetupPage(),
+            ),
+          );
+        }
+      } catch (_) {}
+    }
 
     //
     homePageChangeStream = AppService().homePageIndex.stream.listen((index) {
