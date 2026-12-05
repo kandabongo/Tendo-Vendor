@@ -2,7 +2,7 @@ name: Build Release APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, "feature/assist-multiservice"]
+    branches: [main, "feature/assist-multiservice", "feature/sendit-courier-categories"]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -40,7 +40,9 @@ jobs:
             lib/views/pages/order/orders_details.page.dart \
             lib/views/pages/order/widgets/order_actions.dart \
             lib/widgets/bottomsheets/new_order_alert.bottomsheet.dart \
-            lib/models/order.dart > analyze.txt 2>&1 || true
+            lib/models/order.dart \
+            lib/models/package_type_pricing.dart \
+            lib/widgets/list_items/package_type_pricing.list_item.dart > analyze.txt 2>&1 || true
           cat analyze.txt
           echo '### flutter analyze' >> "$GITHUB_STEP_SUMMARY"
           tail -40 analyze.txt >> "$GITHUB_STEP_SUMMARY"

@@ -27,6 +27,7 @@ class PackageTypePricing {
     required this.packageType,
     required this.autoReady,
     required this.extraFields,
+    this.approvalStatus = 'approved',
   });
 
   int id;
@@ -42,6 +43,7 @@ class PackageTypePricing {
   PackageType packageType;
   bool autoReady;
   bool extraFields;
+  String approvalStatus;
 
   factory PackageTypePricing.fromJson(Map<String, dynamic> json) {
     return PackageTypePricing(
@@ -53,6 +55,7 @@ class PackageTypePricing {
               : true,
       extraFields:
           json["field_required"] == null ? false : json["field_required"],
+      approvalStatus: json["approval_status"]?.toString() ?? 'approved',
       isActive: json["is_active"],
       packageTypeId:
           json["package_type_id"] == null ? null : json["package_type_id"],
@@ -76,6 +79,7 @@ class PackageTypePricing {
         "distance_price": distancePrice,
         "base_price": basePrice,
         "is_active": isActive,
+        "approval_status": approvalStatus,
         "price_per_km": pricePerKm,
         "package_type": packageType,
       };

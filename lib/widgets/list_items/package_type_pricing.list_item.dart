@@ -39,6 +39,37 @@ class PackageTypePricingListItem extends StatelessWidget {
               VStack([
                 //name
                 packageTypePricing.packageType.name.text.lg.semiBold.make(),
+                //approval status badge
+                Builder(
+                  builder: (ctx) {
+                    final isSuspended = packageTypePricing.isActive != 1;
+                    final status = isSuspended
+                        ? "Suspended"
+                        : packageTypePricing.approvalStatus;
+                    Color c;
+                    switch (status.toLowerCase()) {
+                      case "approved":
+                        c = Colors.green;
+                        break;
+                      case "pending":
+                        c = Colors.orange;
+                        break;
+                      case "rejected":
+                        c = Colors.red;
+                        break;
+                      default:
+                        c = Colors.grey;
+                    }
+                    return Text(
+                      status.toUpperCase(),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ).px8().py4().box.color(c).withRounded(value: 6).make();
+                  },
+                ),
                 //description
                 "${packageTypePricing.packageType.description}".text.sm.light
                     .maxLines(2)
