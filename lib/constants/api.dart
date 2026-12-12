@@ -60,6 +60,11 @@ class Api {
   //Payment accounts
   static const paymentAccount = "/payment/accounts";
   static const payoutRequest = "/payouts/request";
+  // Wallet + ZynlePay mobile-money top-ups
+  static const walletBalance = "/wallet/balance";
+  static const walletTransactions = "/wallet/transactions";
+  static const zynlepayInitiate = "/zynlepay/initiate";
+  static const zynlepayStatus = "/zynlepay/status"; // append /{reference}
 
   //
   static const vendorDetails = "/vendor/id/details";

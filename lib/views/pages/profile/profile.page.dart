@@ -53,6 +53,12 @@ class _ProfilePageState extends State<ProfilePage>
                             onPressed: model.openMobilitySettings,
                             prefix: Icon(Icons.directions_car),
                           ),
+                          //wallet (mobile money top-ups)
+                          MenuItem(
+                            title: "Wallet".tr(),
+                            onPressed: model.openWallet,
+                            prefix: Icon(Icons.account_balance_wallet),
+                          ),
                           //
                           MenuItem(
                             title: "Language".tr(),

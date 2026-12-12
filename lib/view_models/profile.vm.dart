@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:fuodz/views/pages/profile/account_delete.page.dart';
 import 'package:fuodz/views/pages/profile/printer_settings.page.dart';
 import 'package:fuodz/views/pages/profile/provider_mobility.page.dart';
+import 'package:fuodz/views/pages/finance/wallet.page.dart';
 import 'package:fuodz/views/pages/splash.page.dart';
 import 'package:fuodz/constants/api.dart';
 import 'package:fuodz/constants/app_routes.dart';
@@ -185,5 +186,9 @@ class ProfileViewModel extends MyBaseViewModel {
 
   openMobilitySettings() {
     viewContext.nextPage(ProviderMobilityPage());
+  }
+
+  openWallet() {
+    viewContext.nextPage(WalletPage());
   }
 }
